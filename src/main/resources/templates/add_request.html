@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Application - CRM System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .navbar {
+            background-color: #00695c;
+        }
+        .navbar a {
+            color: white !important;
+            font-weight: 500;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .btn-submit {
+            background-color: #2e7d32;
+            color: #fff;
+            font-weight: bold;
+        }
+        .btn-submit:hover {
+            background-color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white fw-bold me-4" href="#">CRM System</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto d-flex flex-row">
+                <li class="nav-item mx-2"><a class="nav-link" href="/">All Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link active text-warning" href="/new">New Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="/processed">Processed Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="/add">+ Add Application</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="form-container">
+    <form th:action="@{/add}" th:object="${request}" method="post">
+        <div class="mb-3">
+            <label for="userName" class="form-label">Full Name :</label>
+            <input type="text" id="userName" th:field="*{userName}" class="form-control" placeholder="Full Name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="courseName" class="form-label">Course :</label>
+            <select id="courseName" th:field="*{courseName}" class="form-select" required>
+                <option value="">Select a course</option>
+                <option value="Java Standard Edition">Java Standard Edition</option>
+                <option value="Java Pro">Java Pro</option>
+                <option value="Python Programming Language">Python Programming Language</option>
+                <option value="Web Technologies">Web Technologies</option>
+                <option value="UX/UI Design">UX/UI Design</option>
+                <option value="Django Framework">Django Framework</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone :</label>
+            <input type="tel" id="phone" th:field="*{phone}" class="form-control" placeholder="+7(7__)_______" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="commentary" class="form-label">Comments :</label>
+            <textarea id="commentary" th:field="*{commentary}" class="form-control" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Add Application</button>
+    </form>
+</div>
+
+</body>
+</html>
