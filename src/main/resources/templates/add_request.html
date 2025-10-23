@@ -57,17 +57,19 @@
         </div>
 
         <div class="mb-3">
-            <label for="courseName" class="form-label">Course :</label>
-            <select id="courseName" th:field="*{courseName}" class="form-select" required>
-                <option value="">Select a course</option>
-                <option value="Java Standard Edition">Java Standard Edition</option>
-                <option value="Java Pro">Java Pro</option>
-                <option value="Python Programming Language">Python Programming Language</option>
-                <option value="Web Technologies">Web Technologies</option>
-                <option value="UX/UI Design">UX/UI Design</option>
-                <option value="Django Framework">Django Framework</option>
+            <label class="form-label">Course :</label>
+            <select class="form-select" name="courseId" required>
+                <option value="" disabled selected>Select a course</option>
+                <option th:each="c : ${courses}"
+                        th:value="${c.id}"
+                        th:text="${c.name}">
+                </option>
             </select>
         </div>
+
+
+
+
 
         <div class="mb-3">
             <label for="phone" class="form-label">Phone :</label>

@@ -56,9 +56,13 @@
                     <span class="user-name" th:text="${req.userName}"></span>
                 </p>
 
-                <p><b>Course:</b> <span th:text="${req.courseName}"></span></p>
-                <p th:text="${req.commentary}"></p>
-                <p><b>Phone:</b> <span th:text="${req.phone}"></span></p>
+                <p><b>Course:</b>
+                    <span th:text="${req.course != null ? req.course.name : 'No course selected'}"></span>
+                </p>
+                <p>
+                    <b>Comments:</b>
+                    <span th:text="${req.commentary}"></span>
+                </p>                <p><b>Phone:</b> <span th:text="${req.phone}"></span></p>
                 <a th:href="@{'/request/' + ${req.id}}" class="btn btn-link p-0 text-decoration-none text-primary">More details</a>
             </div>
         </div>

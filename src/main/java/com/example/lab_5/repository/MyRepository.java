@@ -7,3 +7,4 @@ import java.util.List;
 public interface MyRepository extends JpaRepository<Request, Long> {
     List<Request> findByHandled(boolean handled);
 }
+

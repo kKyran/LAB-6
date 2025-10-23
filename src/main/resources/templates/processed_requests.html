@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Processed Applications - CRM System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #00695c;
+        }
+        .navbar a {
+            color: white !important;
+            font-weight: 500;
+        }
+        .card {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fff;
+            height: 100%;
+        }
+        .card h5 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .card .course {
+            color: #0d6efd;
+            font-weight: 500;
+        }
+        .card p {
+            margin: 4px 0;
+        }
+        .card .footer {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+            align-items: center;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .card .footer a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white fw-bold" href="/">CRM System</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto d-flex flex-row">
+                <li class="nav-item mx-2"><a class="nav-link" href="/">All Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="/new">New Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link active text-warning" href="/processed">Processed Applications</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="/add">+ Add Application</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row g-3">
+        <div class="col-md-6" th:each="req : ${requests}">
+            <div class="card">
+                <h5>Application from <span th:text="${req.userName}"></span></h5>
+                <p><b>Course:</b> <span class="course" th:text="${req.course.name}"></span></p>
+                <p><b>Operators:</b>
+                    <span th:each="op, iterStat : ${req.operators}">
+        <span th:text="${op.name + ' ' + op.surname}"></span>
+        <span th:if="${!iterStat.last}">, </span>
+    </span>
+                </p>
+
+                <p>
+                    <b>Comments:</b>
+                    <span th:text="${req.commentary}"></span>
+                </p>                <div class="footer">
+                    <span><b>Phone:</b> <span th:text="${req.phone}"></span></span>
+                    <a th:href="@{'/request/' + ${req.id}}">More details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

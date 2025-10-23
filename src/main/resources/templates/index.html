@@ -53,11 +53,21 @@
                     Application from <span class="fw-bold text-dark" th:text="${req.userName}"></span>
                 </p>
 
+                <p>
+                    <b>Course:</b>
+                    <span class="text-primary" th:text="${req.course.name}"></span>
+                </p>
 
 
-                <p><b>Course:</b> <span th:text="${req.courseName}"></span></p>
-                <p th:text="${req.commentary}"></p>
-                <p><b>Phone:</b> <span th:text="${req.phone}"></span></p>
+
+                <p><b>Operators:</b>
+                    <span th:if="${#lists.isEmpty(req.operators)}">No operators</span>
+                    <span th:each="op : ${req.operators}" th:text="${op.name + ' '}" class="text-success"></span>
+                </p>
+                <p>
+                    <b>Comments:</b>
+                    <span th:text="${req.commentary}"></span>
+                </p>                <p><b>Phone:</b> <span th:text="${req.phone}"></span></p>
                 <a th:href="@{'/request/' + ${req.id}}" class="text-primary">More details</a>
             </div>
         </div>
