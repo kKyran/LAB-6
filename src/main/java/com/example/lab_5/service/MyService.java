@@ -21,7 +21,6 @@ public class MyService {
         this.operatorRepository = operatorRepository;
     }
 
-    // ===================== REQUESTS =====================
     public List<Request> getAllRequests() {
         return requestRepository.findAll();
     }
@@ -42,7 +41,6 @@ public class MyService {
         requestRepository.deleteById(id);
     }
 
-    // ===================== COURSES =====================
     public List<Course> getAllCourses() {
         return courseRepository.findAll();
     }
@@ -55,7 +53,6 @@ public class MyService {
         courseRepository.save(course);
     }
 
-    // ===================== OPERATORS =====================
     public List<Operator> getAllOperators() {
         return operatorRepository.findAll();
     }

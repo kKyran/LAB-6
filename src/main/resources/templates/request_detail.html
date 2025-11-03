@@ -86,7 +86,6 @@
             <textarea class="form-control" rows="4" th:text="${request.commentary}" readonly></textarea>
         </div>
 
-        <!-- Егер өтініш өңделмеген болса -->
         <div th:if="${!request.handled}" class="d-flex gap-2">
             <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#assignModal">
                 Assign Operators
@@ -96,14 +95,12 @@
             </form>
         </div>
 
-        <!-- Егер өтініш өңделген болса -->
         <div th:if="${request.handled}">
             <form th:action="@{'/request/' + ${request.id} + '/delete'}" method="post" class="mt-3">
                 <button type="submit" class="btn btn-danger">Delete Application</button>
             </form>
         </div>
 
-        <!-- Тағайындалған операторлар -->
         <div class="mt-3 p-3 bg-light border rounded" th:if="${!#lists.isEmpty(request.operators)}">
             <h5>Assigned Operators:</h5>
             <table class="table table-bordered mt-2">
@@ -132,7 +129,6 @@
     </div>
 </div>
 
-<!-- 🟢 MODAL ТЕРЕЗЕ (оператор таңдау терезесі) -->
 <div class="modal fade" id="assignModal" tabindex="-1" aria-labelledby="assignModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
